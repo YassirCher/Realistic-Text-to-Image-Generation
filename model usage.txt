@@ -1,0 +1,5 @@
+# Load Base Model
+pipe = StableDiffusionPipeline.from_pretrained("SG161222/Realistic_Vision_V5.1_noVAE", ...)
+
+# Load YOUR 6MB LoRA on top
+pipe.unet = PeftModel.from_pretrained(pipe.unet, "path/to/your/6mb/folder", adapter_name="default")
